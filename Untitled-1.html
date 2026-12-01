@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5c400">
+  <meta name="description" content="Investigación académica sobre encuestas y ejecución comercial de productos Frito-Lay en pequeños comercios de Cali.">
+  <title>Frito-Lay | Ejecución comercial en el punto de venta</title>
+  <style>
+    :root {
+      --ink: #24231f; --muted: #716e65; --paper: #fffdf7; --white: #fff;
+      --yellow: #f5c400; --pale: #fff4bd; --red: #d82c24; --green: #2e6c45;
+      --line: #e9e4d7; --shadow: 0 16px 42px rgba(48,39,12,.08); --radius: 22px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; color: var(--ink); background: var(--paper); font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; line-height: 1.6; }
+    a { color: inherit; }
+    .wrap { width: min(1120px, calc(100% - 40px)); margin-inline: auto; }
+    .topbar { position: sticky; top: 0; z-index: 5; border-bottom: 1px solid rgba(36,35,31,.08); background: rgba(255,253,247,.94); backdrop-filter: blur(14px); }
+    .nav { min-height: 68px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 900; letter-spacing: -.04em; }
+    .brand-mark { display: grid; width: 36px; height: 36px; place-items: center; border-radius: 12px; background: var(--yellow); transform: rotate(-5deg); font-size: .82rem; }
+    .nav-links { display: flex; flex-wrap: wrap; gap: 20px; }
+    .nav-links a { color: var(--muted); font-size: .86rem; font-weight: 750; text-decoration: none; }
+    .nav-links a:hover, .nav-links a:focus-visible { color: var(--red); }
+    .hero { padding: 78px 0 60px; background: radial-gradient(ellipse at 86% 20%, rgba(245,196,0,.24), transparent 34%), var(--paper); }
+    .eyebrow { display: inline-flex; align-items: center; gap: 8px; margin: 0 0 15px; color: var(--red); font-size: .74rem; font-weight: 900; letter-spacing: .13em; text-transform: uppercase; }
+    .eyebrow::before { content: ""; width: 21px; height: 3px; border-radius: 9px; background: var(--red); }
+    h1, h2, h3, p { margin-top: 0; }
+    h1 { max-width: 760px; margin-bottom: 18px; font-size: clamp(2.7rem, 6vw, 5rem); line-height: .98; letter-spacing: -.065em; }
+    h1 span { color: var(--red); }
+    h2 { font-size: clamp(1.9rem, 4vw, 3rem); line-height: 1.08; letter-spacing: -.05em; }
+    .hero-copy { max-width: 670px; color: var(--muted); font-size: clamp(1rem, 2vw, 1.16rem); }
+    .actions { display: flex; flex-wrap: wrap; gap: 11px; margin-top: 24px; }
+    .button { display: inline-flex; min-height: 46px; align-items: center; justify-content: center; padding: 0 19px; border: 1px solid var(--ink); border-radius: 999px; background: var(--ink); color: white; font-weight: 850; text-decoration: none; transition: .18s ease; }
+    .button:hover { transform: translateY(-2px); border-color: var(--red); background: var(--red); }
+    .button.ghost { background: transparent; color: var(--ink); }
+    .note { display: flex; gap: 12px; max-width: 780px; margin-top: 25px; padding: 14px 16px; border: 1px solid #efd982; border-radius: 14px; background: #fff9df; color: #554a23; font-size: .87rem; }
+    .note strong { color: #3e3410; }
+    .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 32px; }
+    .kpi, .panel, .step, .survey, .contact-item { border: 1px solid var(--line); background: var(--white); }
+    .kpi { padding: 19px; border-radius: 17px; }
+    .kpi strong { display: block; font-size: clamp(1.5rem, 3vw, 2.2rem); line-height: 1.2; letter-spacing: -.05em; }
+    .kpi span { color: var(--muted); font-size: .83rem; }
+    .section { padding: 72px 0; }
+    .section.alt { background: #f8f5eb; }
+    .section-head { display: flex; align-items: end; justify-content: space-between; gap: 25px; margin-bottom: 29px; }
+    .section-head h2 { max-width: 680px; margin: 0; }
+    .section-head > p { max-width: 410px; margin: 0; color: var(--muted); }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .panel { padding: 25px; border-radius: var(--radius); box-shadow: var(--shadow); }
+    .panel h3 { margin-bottom: 8px; font-size: 1.13rem; }
+    .muted { color: var(--muted); }
+    .bar-list { display: grid; gap: 14px; margin: 22px 0 0; padding: 0; list-style: none; }
+    .bar-top { display: flex; justify-content: space-between; gap: 10px; margin-bottom: 6px; font-size: .87rem; font-weight: 750; }
+    .bar-top span:last-child { color: var(--muted); font-variant-numeric: tabular-nums; }
+    .bar-track { height: 10px; overflow: hidden; border-radius: 99px; background: #f0eee7; }
+    .bar-fill { height: 100%; border-radius: inherit; background: var(--yellow); }
+    .bar-fill.red { background: var(--red); }
+    .bar-fill.green { background: #4b9664; }
+    .callout { margin-top: 18px; padding: 13px 15px; border-left: 4px solid var(--yellow); border-radius: 0 11px 11px 0; background: #fff9df; color: #554a23; font-size: .88rem; }
+    .flow { display: grid; grid-template-columns: repeat(6, 1fr); gap: 11px; position: relative; }
+    .flow-card { position: relative; min-height: 164px; padding: 17px 15px; border: 1px solid var(--line); border-radius: 17px; background: white; }
+    .flow-number { display: grid; width: 34px; height: 34px; place-items: center; margin-bottom: 12px; border-radius: 11px; background: var(--pale); font-weight: 900; }
+    .flow-card:not(:last-child)::after { content: "›"; position: absolute; z-index: 1; top: 39px; right: -13px; display: grid; width: 25px; height: 25px; place-items: center; border: 1px solid var(--line); border-radius: 50%; background: white; color: var(--red); font-size: 1.3rem; font-weight: 900; }
+    .flow-card h3 { margin: 0 0 6px; font-size: .91rem; line-height: 1.28; }
+    .flow-card p { margin: 0; color: var(--muted); font-size: .78rem; line-height: 1.45; }
+    .process-details { display: grid; grid-template-columns: repeat(3, 1fr); gap: 13px; margin-top: 16px; }
+    .process-details article { padding: 17px; border-radius: 15px; background: #fff; }
+    .process-details h3 { margin-bottom: 6px; font-size: .92rem; }
+    .process-details p { margin: 0; color: var(--muted); font-size: .84rem; }
+    .process-details strong { color: var(--ink); }
+    .source-note { margin: 17px 0 0; color: var(--muted); font-size: .82rem; }
+    .exec-grid { display: grid; grid-template-columns: 1.05fr .95fr; gap: 20px; margin-top: 22px; }
+    .shelf { padding: 22px; border: 1px solid var(--line); border-radius: 19px; background: white; }
+    .shelf-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 15px; }
+    .shelf-top h3 { margin: 0; font-size: 1rem; }
+    .shelf-tag { padding: 4px 9px; border-radius: 999px; background: var(--pale); font-size: .72rem; font-weight: 850; }
+    .shelf-row { display: grid; grid-template-columns: 100px repeat(5, 1fr); gap: 5px; align-items: center; margin-top: 6px; }
+    .shelf-label { color: var(--muted); font-size: .73rem; font-weight: 750; }
+    .pack { display: grid; min-height: 42px; place-items: center; border-radius: 7px 7px 10px 10px; background: var(--yellow); color: #403600; font-size: .62rem; font-weight: 900; text-align: center; }
+    .pack.red { background: #df473d; color: white; }
+    .pack.blue { background: #4176a9; color: white; }
+    .pack.green { background: #4e985e; color: white; }
+    .shelf-foot { margin: 13px 0 0; color: var(--muted); font-size: .76rem; }
+    .checklist { display: grid; gap: 9px; margin: 13px 0 0; padding: 0; list-style: none; }
+    .checklist li { display: flex; gap: 10px; padding: 10px 11px; border-radius: 11px; background: #f8f6f0; font-size: .84rem; }
+    .check { color: var(--green); font-weight: 900; }
+    .metric { padding: 18px; border-radius: 15px; background: var(--ink); color: white; }
+    .metric h3 { margin-bottom: 6px; font-size: 1rem; }
+    .formula { display: block; margin: 9px 0; color: var(--yellow); font-size: 1.05rem; font-weight: 850; }
+    .metric p { margin: 0; color: #d3d0c7; font-size: .82rem; }
+    .tools { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 16px; }
+    .tools p { margin: 0; color: var(--muted); font-size: .9rem; }
+    .tools label { display: flex; align-items: center; gap: 8px; font-size: .86rem; font-weight: 800; }
+    select { min-height: 40px; padding: 0 32px 0 11px; border: 1px solid #d5d0c3; border-radius: 9px; background: white; color: var(--ink); font: inherit; }
+    .survey-list { display: grid; gap: 11px; }
+    .survey { overflow: hidden; border-radius: 16px; }
+    .survey[hidden] { display: none; }
+    .survey summary { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 16px 18px; cursor: pointer; list-style: none; }
+    .survey summary::-webkit-details-marker { display: none; }
+    .client-title { display: flex; align-items: center; gap: 12px; font-weight: 900; }
+    .avatar { display: grid; width: 38px; height: 38px; flex: 0 0 38px; place-items: center; border-radius: 12px; background: var(--pale); }
+    .client-sub { display: block; color: var(--muted); font-size: .76rem; font-weight: 600; }
+    .summary-tag { max-width: 170px; padding: 5px 9px; border-radius: 99px; background: #f5f2e9; color: #615c4e; font-size: .73rem; font-weight: 800; text-align: center; }
+    .survey-body { padding: 0 18px 18px; }
+    .answers { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin: 0; }
+    .answer { padding: 11px 13px; border-radius: 11px; background: #faf9f5; }
+    .answer dt { margin-bottom: 3px; color: var(--muted); font-size: .72rem; font-weight: 750; }
+    .answer dd { margin: 0; font-size: .85rem; font-weight: 700; }
+    .answer.wide { grid-column: 1/-1; }
+    .method-list { display: grid; gap: 10px; margin: 16px 0 0; padding: 0; list-style: none; }
+    .method-list li { display: flex; gap: 10px; font-size: .88rem; }
+    .conclusion { position: relative; overflow: hidden; padding: 30px; border-radius: 22px; background: var(--ink); color: white; }
+    .conclusion h2 { position: relative; z-index: 1; margin-bottom: 12px; }
+    .conclusion p { position: relative; z-index: 1; margin-bottom: 0; color: #d3d0c7; }
+    .contact { display: grid; grid-template-columns: .8fr 1.2fr; gap: 26px; }
+    .contact h2 { margin-bottom: 10px; }
+    .contact-list { display: grid; grid-template-columns: 1fr 1fr; gap: 11px; }
+    .contact-item { padding: 16px; border-radius: 14px; }
+    .contact-item span { display: block; margin-bottom: 4px; color: var(--muted); font-size: .73rem; font-weight: 850; letter-spacing: .05em; text-transform: uppercase; }
+    .contact-item strong, .contact-item a { overflow-wrap: anywhere; font-size: .88rem; font-weight: 800; text-decoration: none; }
+    .contact-item a:hover { color: var(--red); text-decoration: underline; }
+    footer { padding: 20px 0; border-top: 1px solid var(--line); color: var(--muted); font-size: .78rem; }
+    .footer-row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 9px; }
+    @media (max-width: 900px) {
+      .nav { align-items: flex-start; padding: 13px 0; flex-direction: column; gap: 8px; }
+      .nav-links { gap: 14px; }
+      .kpis { grid-template-columns: repeat(2, 1fr); }
+      .flow { grid-template-columns: repeat(3, 1fr); }
+      .flow-card:nth-child(3)::after { display: none; }
+      .exec-grid, .contact { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 620px) {
+      .wrap { width: calc(100% - 28px); }
+      .hero { padding: 54px 0 44px; }
+      .section { padding: 52px 0; }
+      .section-head { align-items: flex-start; flex-direction: column; }
+      .grid-2, .process-details { grid-template-columns: 1fr; }
+      .flow { grid-template-columns: repeat(2, 1fr); }
+      .flow-card:nth-child(3)::after { display: grid; }
+      .flow-card:nth-child(even)::after { display: none; }
+      .answers, .contact-list { grid-template-columns: 1fr; }
+      .answer.wide { grid-column: auto; }
+      .panel { padding: 19px; }
+      .shelf-row { grid-template-columns: 78px repeat(5, 1fr); gap: 3px; }
+      .shelf-label { font-size: .65rem; }
+      .pack { min-height: 38px; font-size: .55rem; }
+      .survey summary { padding: 14px; }
+      .survey-body { padding: 0 14px 14px; }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition-duration: .01ms !important; } }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <nav class="nav wrap" aria-label="Navegación principal">
+      <a class="brand" href="#inicio"><span class="brand-mark">FL</span><span>Investigación comercial</span></a>
+      <div class="nav-links">
+        <a href="#hallazgos">Hallazgos</a><a href="#proceso">Proceso en tienda</a>
+        <a href="#encuestas">Encuestas</a><a href="#cierre">Conclusión</a><a href="#contacto">Contacto</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio">
+      <div class="wrap">
+        <p class="eyebrow">Investigación de mercados · Cali</p>
+        <h1>La ejecución se gana<br><span>en el punto de venta.</span></h1>
+        <p class="hero-copy">Del circuito de abastecimiento al anaquel: una propuesta para entender cómo observar, surtir, exhibir y medir los productos Frito-Lay en pequeños comercios.</p>
+        <div class="actions"><a class="button" href="#proceso">Ver el proceso comercial ↓</a><a class="button ghost" href="#encuestas">Revisar las encuestas</a></div>
+        <div class="note" role="note"><span aria-hidden="true">ⓘ</span><div><strong>Alcance académico:</strong> las cinco encuestas y sus respuestas son simuladas. El flujo de esta página organiza conceptos de ejecución comercial del PDF y los aplica como propuesta al estudio; no afirma ser un procedimiento interno oficial de Frito-Lay.</div></div>
+        <div class="kpis">
+          <div class="kpi"><strong>5</strong><span>perfiles de encuesta simulados</span></div>
+          <div class="kpi"><strong>3</strong><span>sectores de Cali contemplados</span></div>
+          <div class="kpi"><strong>$50–80 mil</strong><span>Drop Size semanal aproximado</span></div>
+          <div class="kpi"><strong>$200–350 mil</strong><span>meta potencial planteada</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="hallazgos">
+      <div class="wrap">
+        <div class="section-head">
+          <div><p class="eyebrow">Diagnóstico de mercado</p><h2>¿Qué está limitando la compra?</h2></div>
+          <p>En estas cinco respuestas simuladas, el espacio y la competencia sirven como señales para adaptar la ejecución a cada tienda.</p>
+        </div>
+        <div class="grid-2">
+          <article class="panel">
+            <h3>Razón principal del bajo volumen</h3><p class="muted">Pregunta 2 · cinco respuestas en total</p>
+            <ul class="bar-list">
+              <li><div class="bar-top"><span>Poco espacio</span><span>2 · 40%</span></div><div class="bar-track"><div class="bar-fill red" style="width:40%"></div></div></li>
+              <li><div class="bar-top"><span>Ubicación del negocio</span><span>1 · 20%</span></div><div class="bar-track"><div class="bar-fill" style="width:20%"></div></div></li>
+              <li><div class="bar-top"><span>Competencia cercana</span><span>1 · 20%</span></div><div class="bar-track"><div class="bar-fill green" style="width:20%"></div></div></li>
+              <li><div class="bar-top"><span>Baja demanda</span><span>1 · 20%</span></div><div class="bar-track"><div class="bar-fill" style="width:20%"></div></div></li>
+            </ul>
+            <div class="callout">Dos perfiles dicen que no tienen suficiente espacio. La exhibición compacta es una respuesta concreta que vale la pena probar.</div>
+          </article>
+          <article class="panel">
+            <h3>¿Qué podría motivar una compra mayor?</h3><p class="muted">Pregunta 6 · motivador elegido en cada perfil</p>
+            <ul class="bar-list">
+              <li><div class="bar-top"><span>Descuentos por volumen</span><span>2 · 40%</span></div><div class="bar-track"><div class="bar-fill red" style="width:40%"></div></div></li>
+              <li><div class="bar-top"><span>Mejor exhibición y publicidad</span><span>1 · 20%</span></div><div class="bar-track"><div class="bar-fill" style="width:20%"></div></div></li>
+              <li><div class="bar-top"><span>Promociones especiales</span><span>1 · 20%</span></div><div class="bar-track"><div class="bar-fill green" style="width:20%"></div></div></li>
+              <li><div class="bar-top"><span>Mayor variedad de productos</span><span>1 · 20%</span></div><div class="bar-track"><div class="bar-fill" style="width:20%"></div></div></li>
+            </ul>
+            <div class="callout">La tienda con espacio disponible puede trabajar surtido; donde no lo hay, conviene priorizar referencias y un mueble pequeño.</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section alt" id="proceso">
+      <div class="wrap">
+        <div class="section-head">
+          <div><p class="eyebrow">Anatomía de la ejecución comercial</p><h2>Así se conecta la operación con la tienda.</h2></div>
+          <p>La ejecución en punto de venta no es solo poner producto en una repisa: enlaza información, logística, disponibilidad, exhibición y seguimiento.</p>
+        </div>
+        <div class="flow" aria-label="Flujo de ejecución comercial en seis etapas">
+          <article class="flow-card"><span class="flow-number">1</span><h3>Leer el mercado y la ruta</h3><p>Usar SIM e historial comercial para priorizar zonas, clientes y necesidades de visita.</p></article>
+          <article class="flow-card"><span class="flow-number">2</span><h3>Preparar el pedido</h3><p>Consolidar referencias y cantidades para alistar el producto antes de la distribución.</p></article>
+          <article class="flow-card"><span class="flow-number">3</span><h3>Abastecer el punto</h3><p>Entregar y verificar que el producto llegue completo y en condiciones adecuadas.</p></article>
+          <article class="flow-card"><span class="flow-number">4</span><h3>Observar la tienda</h3><p>Revisar tráfico, ubicación, competencia, espacio, inventario y perfil de compradores.</p></article>
+          <article class="flow-card"><span class="flow-number">5</span><h3>Ejecutar exhibición</h3><p>Ordenar surtido visible, completar frentes y adaptar el espacio a la categoría y al local.</p></article>
+          <article class="flow-card"><span class="flow-number">6</span><h3>Medir y ajustar</h3><p>Registrar rotación, faltantes y respuesta a la promoción para ajustar la siguiente visita.</p></article>
+        </div>
+        <div class="process-details">
+          <article><h3>1–3 · Planeación y circuito logístico</h3><p>La información comercial orienta la visita; la preparación del pedido y la entrega conectan el abastecimiento con la disponibilidad en el comercio.</p></article>
+          <article><h3>4 · Observación del punto de venta</h3><p>Mirar el <strong>tráfico de clientes</strong>, los perfiles de compra, la participación de snacks y las marcas cercanas ayuda a entender qué se vende y por qué.</p></article>
+          <article><h3>5–6 · Surtido, exhibición y rotación</h3><p>La mezcla de productos y el espacio deben corresponder al local. El seguimiento del inventario y la venta ayuda a decidir qué reponer o cambiar.</p></article>
+        </div>
+        <p class="source-note">Conceptos organizados a partir de los temas visuales del PDF «Anatomía de la Ejecución Comercial»: circuito logístico, preparación, exhibición, mezcla de productos, tráfico y perfiles, participación de categorías, SIM, observación en tienda y rotación. El flujo numerado es una síntesis didáctica, no una cita literal del documento.</p>
+
+        <div class="exec-grid">
+          <article class="shelf">
+            <div class="shelf-top"><h3>Ejemplo de ejecución del anaquel</h3><span class="shelf-tag">Adaptable al espacio</span></div>
+            <div class="shelf-row"><span class="shelf-label">Zona superior</span><span class="pack red">Snack</span><span class="pack">Snack</span><span class="pack green">Snack</span><span></span><span></span></div>
+            <div class="shelf-row"><span class="shelf-label">Zona de mirada</span><span class="pack">Snack</span><span class="pack red">Snack</span><span class="pack blue">Snack</span><span class="pack">Snack</span><span></span></div>
+            <div class="shelf-row"><span class="shelf-label">Zona inferior</span><span class="pack green">Snack</span><span class="pack">Snack</span><span class="pack red">Snack</span><span class="pack blue">Snack</span><span class="pack">Snack</span></div>
+            <p class="shelf-foot">Ilustración conceptual: agrupar la categoría, facilitar la visibilidad y ajustar la cantidad de frentes al espacio y a la rotación observada. No representa un planograma oficial.</p>
+          </article>
+          <article class="panel">
+            <h3>Lista de chequeo en visita</h3>
+            <p class="muted">Observaciones útiles para convertir cada visita en una decisión comercial.</p>
+            <ul class="checklist">
+              <li><span class="check">✓</span><span>¿Qué productos hay y cuáles hacen falta?</span></li>
+              <li><span class="check">✓</span><span>¿La categoría se ve y está accesible al comprador?</span></li>
+              <li><span class="check">✓</span><span>¿Cuánto espacio ocupa la categoría frente a otras?</span></li>
+              <li><span class="check">✓</span><span>¿Qué competencia, precios o promociones están cerca?</span></li>
+              <li><span class="check">✓</span><span>¿Qué referencias se agotaron o llevan más tiempo?</span></li>
+            </ul>
+          </article>
+          <article class="metric">
+            <h3>Indicador práctico de rotación</h3>
+            <span class="formula">Rotación = unidades vendidas ÷ inventario promedio</span>
+            <p>Calcularlo en el mismo periodo para comparar referencias o visitas. Es una propuesta de medición operativa para este proyecto: revisar con los datos reales disponibles antes de usarla como indicador de gestión.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="encuestas">
+      <div class="wrap">
+        <div class="section-head">
+          <div><p class="eyebrow">Instrumento y respuestas</p><h2>Las cinco encuestas, perfil por perfil.</h2></div>
+          <p>El cuestionario abordó frecuencia, causa del bajo volumen, ubicación, espacio, competencia, incentivos y sugerencias.</p>
+        </div>
+        <div class="tools"><p>Selecciona un perfil para filtrar las respuestas.</p><label for="client-filter">Mostrar
+          <select id="client-filter"><option value="all">Todos</option><option value="1">Cliente 1</option><option value="2">Cliente 2</option><option value="3">Cliente 3</option><option value="4">Cliente 4</option><option value="5">Cliente 5</option></select>
+        </label></div>
+        <div class="survey-list">
+          <details class="survey" data-client="1"><summary><span class="client-title"><span class="avatar">01</span><span>Cliente 1<span class="client-sub">Compra semanal · barrera: espacio</span></span></span><span class="summary-tag">Descuento por volumen</span></summary>
+            <div class="survey-body"><dl class="answers"><div class="answer"><dt>1 · Frecuencia</dt><dd>Una vez por semana</dd></div><div class="answer"><dt>2 · Razón principal</dt><dd>Poco espacio</dd></div><div class="answer"><dt>3 · Influencia de ubicación</dt><dd>Sí, bastante</dd></div><div class="answer"><dt>4 · Espacio de exhibición</dt><dd>No cuenta con suficiente espacio</dd></div><div class="answer"><dt>5 · Competencia</dt><dd>Moderada</dd></div><div class="answer"><dt>6 · Motivador</dt><dd>Descuentos por volumen</dd></div><div class="answer wide"><dt>7 · Sugerencia</dt><dd>Ofrecer mejores promociones para incentivar compras de mayor cantidad.</dd></div></dl></div>
+          </details>
+          <details class="survey" data-client="2"><summary><span class="client-title"><span class="avatar">02</span><span>Cliente 2<span class="client-sub">Compra quincenal · barrera: ubicación</span></span></span><span class="summary-tag">Exhibición y publicidad</span></summary>
+            <div class="survey-body"><dl class="answers"><div class="answer"><dt>1 · Frecuencia</dt><dd>Cada quince días</dd></div><div class="answer"><dt>2 · Razón principal</dt><dd>Ubicación del negocio</dd></div><div class="answer"><dt>3 · Influencia de ubicación</dt><dd>Sí, bastante</dd></div><div class="answer"><dt>4 · Espacio de exhibición</dt><dd>Parcialmente</dd></div><div class="answer"><dt>5 · Competencia</dt><dd>Muy fuerte</dd></div><div class="answer"><dt>6 · Motivador</dt><dd>Mejor exhibición y publicidad</dd></div><div class="answer wide"><dt>7 · Sugerencia</dt><dd>Contar con exhibidores pequeños que se adapten al espacio disponible.</dd></div></dl></div>
+          </details>
+          <details class="survey" data-client="3"><summary><span class="client-title"><span class="avatar">03</span><span>Cliente 3<span class="client-sub">Compra 2–3 veces por semana · barrera: competencia</span></span></span><span class="summary-tag">Descuento por volumen</span></summary>
+            <div class="survey-body"><dl class="answers"><div class="answer"><dt>1 · Frecuencia</dt><dd>Dos o tres veces por semana</dd></div><div class="answer"><dt>2 · Razón principal</dt><dd>Competencia cercana que vende más</dd></div><div class="answer"><dt>3 · Influencia de ubicación</dt><dd>Sí, un poco</dd></div><div class="answer"><dt>4 · Espacio de exhibición</dt><dd>Sí cuenta con espacio</dd></div><div class="answer"><dt>5 · Competencia</dt><dd>Muy fuerte</dd></div><div class="answer"><dt>6 · Motivador</dt><dd>Descuentos por volumen</dd></div><div class="answer wide"><dt>7 · Sugerencia</dt><dd>Ofrecer precios y promociones competitivas, además de mayor variedad.</dd></div></dl></div>
+          </details>
+          <details class="survey" data-client="4"><summary><span class="client-title"><span class="avatar">04</span><span>Cliente 4<span class="client-sub">Compra semanal · barrera: demanda</span></span></span><span class="summary-tag">Promociones especiales</span></summary>
+            <div class="survey-body"><dl class="answers"><div class="answer"><dt>1 · Frecuencia</dt><dd>Una vez por semana</dd></div><div class="answer"><dt>2 · Razón principal</dt><dd>Baja demanda de los productos</dd></div><div class="answer"><dt>3 · Influencia de ubicación</dt><dd>Sí, bastante</dd></div><div class="answer"><dt>4 · Espacio de exhibición</dt><dd>Parcialmente</dd></div><div class="answer"><dt>5 · Competencia</dt><dd>Baja</dd></div><div class="answer"><dt>6 · Motivador</dt><dd>Promociones especiales</dd></div><div class="answer wide"><dt>7 · Sugerencia</dt><dd>Realizar promociones que ayuden a mejorar la rotación de los productos.</dd></div></dl></div>
+          </details>
+          <details class="survey" data-client="5"><summary><span class="client-title"><span class="avatar">05</span><span>Cliente 5<span class="client-sub">Compra semanal · barrera: espacio</span></span></span><span class="summary-tag">Mayor variedad</span></summary>
+            <div class="survey-body"><dl class="answers"><div class="answer"><dt>1 · Frecuencia</dt><dd>Una vez por semana</dd></div><div class="answer"><dt>2 · Razón principal</dt><dd>Poco espacio</dd></div><div class="answer"><dt>3 · Influencia de ubicación</dt><dd>Sí, un poco</dd></div><div class="answer"><dt>4 · Espacio de exhibición</dt><dd>No cuenta con suficiente espacio</dd></div><div class="answer"><dt>5 · Competencia</dt><dd>Moderada</dd></div><div class="answer"><dt>6 · Motivador</dt><dd>Mayor variedad de productos</dd></div><div class="answer wide"><dt>7 · Sugerencia</dt><dd>Ofrecer exhibidores pequeños y prácticos que se ajusten al tamaño del negocio.</dd></div></dl></div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="section alt" id="cierre">
+      <div class="wrap grid-2">
+        <article class="panel">
+          <p class="eyebrow">Alcance y método</p><h3>Interpretar con cautela y validar en campo.</h3>
+          <ul class="method-list">
+            <li><span class="check">✓</span><span>Estudio exploratorio y transversal.</span></li>
+            <li><span class="check">✓</span><span>Alirio Mora, Los Naranjos y Los Lagos, Cali.</span></li>
+            <li><span class="check">✓</span><span>Periodo señalado en el documento: primera semana de noviembre de 2026.</span></li>
+            <li><span class="check">✓</span><span>Cinco perfiles simulados, no generalizables a todos los clientes.</span></li>
+          </ul>
+        </article>
+        <article class="conclusion">
+          <p class="eyebrow">Conclusión y siguiente paso</p>
+          <h2>Ejecutar según lo que la tienda realmente necesita.</h2>
+          <p>Probar exhibidores compactos donde falta espacio; ajustar la mezcla de productos según la demanda y la participación de la categoría; y dar seguimiento a inventario, rotación y pedidos. Después, medir estas acciones con clientes reales: los datos actuales no permiten asegurar un incremento de compra.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="contacto">
+      <div class="wrap contact">
+        <div><p class="eyebrow">Hablemos</p><h2>Contacto del proyecto</h2><p class="muted">Gracias por visitar esta investigación académica sobre ejecución comercial.</p></div>
+        <div class="contact-list">
+          <div class="contact-item"><span>Teléfono</span><a href="tel:+573333333333">3333333333</a></div>
+          <div class="contact-item"><span>Correo</span><a href="mailto:jvillamuez@endeporte.edu.co">jvillamuez@endeporte.edu.co</a></div>
+          <div class="contact-item"><span>Dirección</span><strong>Calle 9 #34-01, barrio Eucarístico</strong></div>
+          <div class="contact-item"><span>Redes sociales</span><a href="https://www.instagram.com/villa_18/" target="_blank" rel="noopener noreferrer">@villa_18</a></div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer><div class="wrap footer-row"><span>Proyecto académico · Investigación de mercados Frito-Lay</span><span>Encuestas simuladas · Cali, Colombia</span></div></footer>
+  <script>
+    const filter = document.querySelector("#client-filter");
+    const cards = document.querySelectorAll(".survey");
+    filter.addEventListener("change", () => {
+      cards.forEach((card) => {
+        card.hidden = filter.value !== "all" && card.dataset.client !== filter.value;
+      });
+    });
+  </script>
+</body>
+</html>
